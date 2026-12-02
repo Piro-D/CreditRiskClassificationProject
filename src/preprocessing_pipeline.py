@@ -68,6 +68,11 @@ ordinal_categories = {
 continuous_features = numerical_features + ['amount_per_month']
 
 
+def shift_category_codes(values):
+    """Reserve code zero for unseen categories in categorical Naive Bayes."""
+    return values + 1
+
+
 def engineer_features(X):
     """Return a copy with fixed features; accepts decoded future observations.
 

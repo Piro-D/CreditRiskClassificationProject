@@ -7,6 +7,17 @@ Group Members :
 - Georgius Brandon		    - 2802407465
 - Duard Elbert 			    - 2820405642
 
+# How to run the app
+
+1. Create the venv (python -m .venv venv)
+2. Activate the virtual environment (.venv/Scripts/activate)
+3. Install the required dependencies (pip install -r requirements.txt)
+4. Install node.js dependencies for front end (npm --prefix frontend ci)
+5. run the frontend server (npm --prefix frontend run dev)
+6. run the python server for backend (python -m src.server)
+
+
+
 # KDD Process
 
 The project follows the KDD process to prepare the South German Credit dataset and compare classification models for credit risk. Data selection, data preprocessing, exploratory data analysis, and data transformation have been completed in the current project. Model training and evaluation will be conducted in the following stages.
