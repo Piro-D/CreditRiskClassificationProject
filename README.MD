@@ -7,6 +7,7 @@ Group Members :
 - Georgius Brandon		    - 2802407465
 - Duard Elbert 			    - 2820405642
 
+
 # How to run the app
 
 1. Create the venv (python -m .venv venv)
