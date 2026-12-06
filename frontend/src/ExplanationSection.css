@@ -1,0 +1,99 @@
+/* Explanation, performance table, and model cards */
+
+.model-comparison h1 {
+  font-size: 2.8rem;
+  font-weight: 680;
+  line-height: 1.15;
+  letter-spacing: -.042em;
+}
+
+.model-comparison {
+  padding-top: 42px;
+}
+
+.model-comparison p {
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 1rem;
+}
+
+.model-table-wrap {
+  overflow-x: auto;
+  margin-top: 22px;
+}
+
+.model-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+
+.model-comparison th,
+.model-comparison td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.model-comparison thead th {
+  color: var(--muted);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.model-comparison th:first-child {
+  text-align: left;
+}
+
+.model-comparison tbody th {
+  font-weight: 550;
+}
+
+.model-interpretations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.model-interpretations article {
+  padding: 24px;
+}
+
+.model-interpretations h3 {
+  margin-top: 6px;
+  font-size: 1.125rem;
+}
+
+.model-interpretations p {
+  margin-top: 8px;
+  font-size: .9375rem;
+}
+
+.business-objectives {
+  margin-top: 24px;
+  max-width: 110ch;
+}
+
+.business-objectives > p {
+  margin-top: 0;
+}
+
+.business-objectives ul {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding-left: 24px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.business-objectives li {
+  padding-left: 4px;
+}
+
+.business-objectives strong {
+  color: #f1f1f4;
+  font-weight: 650;
+}
