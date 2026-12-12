@@ -21,24 +21,23 @@
 }
 
 .button--secondary {
-  background: #24262c;
-  border-color: #3c3e47;
-  color: #ececf0;
+  background: var(--input);
+  border-color: var(--control-border);
+  color: inherit;
 }
 
 .button--secondary:hover {
-  background: #2d3038;
+  background: #3b3d41;
 }
 
 .button--primary {
-  background: #a8baff;
-  border-color: #b6c5ff;
-  color: #171d31;
+  background: var(--accent);
+  color: #192723;
   padding-inline: 16px;
 }
 
 .button--primary:hover {
-  background: #bdcbff;
+  background: #a8ded4;
 }
 
 .button:disabled,
@@ -60,12 +59,20 @@ fieldset:disabled {
   padding: 25px;
 }
 
+.assessment-section {
+  margin-top: 80px;
+  padding-block: clamp(20px, 3vw, 36px) 48px;
+  background: #25292a;
+}
+
 .intro {
-  padding-block: 42px 31px;
+  margin-top: 24px;
+  margin-bottom: 24px;
 }
 
 .intro h2 {
-  font-size: 2rem;
+  font-size: clamp(1.65rem, 3vw, 2rem);
+  line-height: 1.2;
 }
 
 .intro p {
@@ -122,7 +129,6 @@ fieldset:disabled {
 
 .field label {
   font-size: .875rem;
-  color: #dedfe5;
   font-weight: 540;
 }
 
@@ -131,22 +137,18 @@ fieldset:disabled {
   width: 100%;
   height: 43px;
   min-width: 0;
-  border: 1px solid #383a43;
+  border: 1px solid var(--control-border);
   border-radius: 7px;
   background: var(--input);
-  color: #f1f1f4;
+  color: inherit;
   padding: 0 12px;
   font-size: .9375rem;
 }
 
 .field input::placeholder,
 .field select:invalid {
-  color: #a0a3af;
+  color: var(--muted);
   opacity: 1;
-}
-
-.field option {
-  color: #f1f1f4;
 }
 
 .field small {
@@ -167,7 +169,7 @@ fieldset:disabled {
 
 .select-wrap::after {
   content: '';
-  border: solid #a8abb7;
+  border: solid var(--muted);
   border-width: 0 1.5px 1.5px 0;
   width: 6px;
   height: 6px;
@@ -197,9 +199,9 @@ fieldset:disabled {
 }
 
 .best-card {
-  border: 1px solid #424f78;
-  background: #202637;
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--input);
+  border-radius: 5px;
   padding: 17px 18px;
 }
 
@@ -207,29 +209,9 @@ fieldset:disabled {
   margin-top: 14px;
 }
 
-.best-card.conservative-card {
-  background: #20372b;
-  border-color: #427857;
-}
-
-.conservative-card .best-label {
-  color: #c1ffce;
-}
-
-.conservative-card .model-objective,
-.conservative-card .awaiting,
-.conservative-card .probability span {
-  color: #bbd6c4;
-}
-
-.conservative-card .awaiting,
-.conservative-card .best-result {
-  border-color: #3a6548;
-}
-
 .model-objective {
   margin-top: 6px;
-  color: #bbc2d6;
+  color: var(--muted);
   font-size: .875rem;
 }
 
@@ -242,7 +224,7 @@ fieldset:disabled {
 
 .awaiting,
 .best-result {
-  border-top: 1px solid #3a4565;
+  border-top: 1px solid var(--border);
   margin-top: 12px;
   padding-top: 12px;
   display: flex;
@@ -251,7 +233,7 @@ fieldset:disabled {
 }
 
 .awaiting {
-  color: #bbc2d6;
+  color: var(--muted);
   font-size: .875rem;
 }
 
@@ -269,7 +251,7 @@ fieldset:disabled {
 }
 
 .probability span {
-  color: #bbc2d6;
+  color: var(--muted);
   font-size: .8125rem;
 }
 

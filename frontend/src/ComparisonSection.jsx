@@ -56,24 +56,26 @@ export default function ComparisonSection() {
   useEffect(() => { loadSchema() }, [])
 
   return (
-    <>
-      <div className="intro">
-        <h2>Credit risk assessment</h2>
-        <p>Enter the applicant’s details to predict credit risk across five models.</p>
-      </div>
-      {schema ? <Assessment schema={schema} /> : (
-        <div className="panel loading-panel">
-          {error ? (
-            <>
-              <p className="error" role="alert">{error}</p>
-              <button className="button button--secondary" onClick={loadSchema}>Try again</button>
-            </>
-          ) : (
-            <p role="status">Loading application form…</p>
-          )}
+    <section className="assessment-section" id="assessment" aria-labelledby="assessment-title" tabIndex={-1}>
+      <div className="container">
+        <div className="intro">
+          <h2 id="assessment-title">Credit risk assessment</h2>
+          <p>Enter the applicant’s details to predict credit risk across five models.</p>
         </div>
-      )}
-    </>
+        {schema ? <Assessment schema={schema} /> : (
+          <div className="panel loading-panel">
+            {error ? (
+              <>
+                <p className="error" role="alert">{error}</p>
+                <button className="button button--secondary" onClick={loadSchema}>Try again</button>
+              </>
+            ) : (
+              <p role="status">Loading application form…</p>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
   )
 }
 
@@ -157,7 +159,7 @@ function ApplicationForm({
   const fieldCount = groups.reduce((total, group) => total + group.fields.length, 0)
 
   return (
-    <form className="panel form-panel" onSubmit={onSubmit}>
+    <form className="panel" onSubmit={onSubmit}>
       <div className="form-heading">
         <div>
           <h2>Application details</h2>
@@ -246,7 +248,7 @@ function PredictionResults({ models, predictions, busy, headingRef }) {
       {featuredModels.map(({ id, name, label, description }) => {
         const result = predictions?.[id]
         return (
-          <div className={`best-card${id === 'naive_bayes' ? ' conservative-card' : ''}`} key={id}>
+          <div className="best-card" key={id}>
             <span className="best-label">{label}</span>
             <h3>{name}</h3>
             <p className="model-objective">{description}</p>
