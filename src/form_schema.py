@@ -19,7 +19,7 @@ YEAR_RANGES = [
 
 GROUPS = [
     {'title': 'Loan details', 'icon': 'loan', 'fields': [
-        number('amount', 'Credit amount', 'Enter the dataset’s transformed amount.'),
+        number('amount', 'Credit amount (IDR)', 'Enter the credit amount in Indonesian Rupiah (Rp).'),
         number('duration', 'Loan duration (months)'),
         select('purpose', 'Loan purpose', [
             ('car (new)', 'New car'), ('car (used)', 'Used car'),
@@ -35,14 +35,18 @@ GROUPS = [
     ]},
     {'title': 'Financial profile', 'icon': 'finance', 'fields': [
         select('status', 'Checking account status', [
-            ('no checking account', 'No checking account'), ('... < 0 DM', 'Below 0 DM'),
-            ('0<= ... < 200 DM', '0 to under 200 DM'),
-            ('... >= 200 DM / salary for at least 1 year', '200 DM or more, or salary for at least 1 year'),
+            ('no checking account', 'No checking account'),
+            ('... < 0 DM', 'Below Rp0'),
+            ('0<= ... < 200 DM', 'Rp0 to under Rp25,400'),
+            ('... >= 200 DM / salary for at least 1 year',
+            'Rp25,400 or more, or salary for at least 1 year'),
         ]),
         select('savings', 'Savings balance', [
             ('unknown/no savings account', 'Unknown or no savings account'),
-            ('... <  100 DM', 'Below 100 DM'), ('100 <= ... <  500 DM', '100 to under 500 DM'),
-            ('500 <= ... < 1000 DM', '500 to under 1,000 DM'), ('... >= 1000 DM', '1,000 DM or more'),
+            ('... <  100 DM', 'Below Rp12,700'),
+            ('100 <= ... <  500 DM', 'Rp12,700 to under Rp63,500'),
+            ('500 <= ... < 1000 DM', 'Rp63,500 to under Rp127,000'),
+            ('... >= 1000 DM', 'Rp127,000 or more'),
         ]),
         select('credit_history', 'Credit history', [
             ('delay in paying off in the past', 'Past payment delay'),
@@ -94,7 +98,7 @@ GROUPS = [
 FIELDS = {field['key']: field for group in GROUPS for field in group['fields']}
 
 EXAMPLE = {
-    'amount': 3200, 'duration': 18, 'purpose': 'furniture/equipment', 'installment_rate': '20 <= ... < 25',
+    'amount': 406400, 'duration': 18, 'purpose': 'furniture/equipment', 'installment_rate': '20 <= ... < 25',
     'status': '0<= ... < 200 DM', 'savings': '100 <= ... <  500 DM',
     'credit_history': 'existing credits paid back duly till now', 'number_credits': '1',
     'other_installment_plans': 'none', 'other_debtors': 'none',

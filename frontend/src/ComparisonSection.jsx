@@ -219,8 +219,8 @@ function FormField({ field, value, onChange }) {
         </div>
       ) : (
         <input {...props} type="number" min="1" max={Number.MAX_SAFE_INTEGER} step="1"
-          placeholder={{ amount: 'e.g. 3,200', duration: 'e.g. 18', age: 'e.g. 34' }[field.key]}
-          aria-describedby={field.hint ? `${id}-hint` : undefined} />
+        placeholder={{ amount: 'e.g. 406400 (Rp406,400)', duration: 'e.g. 18', age: 'e.g. 34' }[field.key]}
+        aria-describedby={field.hint ? `${id}-hint` : undefined} />
       )}
       {field.hint && <small id={`${id}-hint`}>{field.hint}</small>}
     </div>

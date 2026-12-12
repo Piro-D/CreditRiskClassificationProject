@@ -23,7 +23,7 @@ MODEL_NAMES = {
 BEST_MODEL = 'gradient_boosting'
 MAX_BODY_BYTES = 16_384
 MAX_SAFE_INTEGER = 2**53 - 1
-
+DM_TO_IDR = 127
 
 def validate_application(payload):
     if not isinstance(payload, dict) or payload.keys() != FIELDS.keys():
@@ -35,8 +35,16 @@ def validate_application(payload):
                 raise ValueError(f"Select a valid option for {field['label']}.")
         elif type(value) is not int or not 1 <= value <= MAX_SAFE_INTEGER:
             raise ValueError(f"Enter a positive whole number for {field['label']}.")
-    return pd.DataFrame([payload], columns=list(FIELDS))
+    model_payload = payload.copy()
+    model_payload['amount'] = payload['amount'] / DM_TO_IDR
 
+    print(
+        f"Currency conversion: Rp{payload['amount']:,} "
+        f"-> {model_payload['amount']:.2f} DM",
+        flush=True,
+    )
+
+    return pd.DataFrame([model_payload], columns=list(FIELDS))
 
 def predict(models, application):
     results = []
