@@ -23,7 +23,7 @@ MODEL_NAMES = {
 BEST_MODEL = 'gradient_boosting'
 MAX_BODY_BYTES = 16_384
 MAX_SAFE_INTEGER = 2**53 - 1
-DM_TO_IDR = 127
+DM_TO_IDR = 15169
 
 def validate_application(payload):
     if not isinstance(payload, dict) or payload.keys() != FIELDS.keys():

@@ -1,3 +1,4 @@
+
 def number(key, label, hint=None):
     return {'key': key, 'label': label, 'hint': hint}
 
@@ -37,16 +38,16 @@ GROUPS = [
         select('status', 'Checking account status', [
             ('no checking account', 'No checking account'),
             ('... < 0 DM', 'Below Rp0'),
-            ('0<= ... < 200 DM', 'Rp0 to under Rp25,400'),
+            ('0<= ... < 200 DM', 'Rp0 to under Rp3,033,800'),
             ('... >= 200 DM / salary for at least 1 year',
-            'Rp25,400 or more, or salary for at least 1 year'),
+             'Rp3,033,800 or more, or salary for at least 1 year'),
         ]),
         select('savings', 'Savings balance', [
             ('unknown/no savings account', 'Unknown or no savings account'),
-            ('... <  100 DM', 'Below Rp12,700'),
-            ('100 <= ... <  500 DM', 'Rp12,700 to under Rp63,500'),
-            ('500 <= ... < 1000 DM', 'Rp63,500 to under Rp127,000'),
-            ('... >= 1000 DM', 'Rp127,000 or more'),
+            ('... <  100 DM', 'Below Rp1,516,900'),
+            ('100 <= ... <  500 DM', 'Rp1,516,900 to under Rp7,584,500'),
+            ('500 <= ... < 1000 DM', 'Rp7,584,500 to under Rp15,169,000'),
+            ('... >= 1000 DM', 'Rp15,169,000 or more'),
         ]),
         select('credit_history', 'Credit history', [
             ('delay in paying off in the past', 'Past payment delay'),
@@ -98,7 +99,7 @@ GROUPS = [
 FIELDS = {field['key']: field for group in GROUPS for field in group['fields']}
 
 EXAMPLE = {
-    'amount': 406400, 'duration': 18, 'purpose': 'furniture/equipment', 'installment_rate': '20 <= ... < 25',
+    'amount': 48540800, 'duration': 18, 'purpose': 'furniture/equipment', 'installment_rate': '20 <= ... < 25',
     'status': '0<= ... < 200 DM', 'savings': '100 <= ... <  500 DM',
     'credit_history': 'existing credits paid back duly till now', 'number_credits': '1',
     'other_installment_plans': 'none', 'other_debtors': 'none',
